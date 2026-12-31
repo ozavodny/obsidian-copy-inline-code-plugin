@@ -53,7 +53,8 @@ class CopyInlineCodeViewPlugin implements PluginValue {
 					// quotes and callouts, but without an opening backtick token.
 					const opening = node.node.prevSibling;
 					if (
-						node.type.name.startsWith("inline-code") &&
+						!node.type.name.includes("formatting") &&
+						node.type.name.split("_").includes("inline-code") &&
 						opening?.name.includes("formatting-code_")
 					) {
 						const codeText = view.state.doc.sliceString(
