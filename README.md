@@ -51,7 +51,7 @@ To test a beta or pre-release version with [BRAT](https://obsidian.md/plugins?id
 
 ## Development
 
-- Install Node.js 20 LTS or newer. The minimum supported Node.js version is 18.18.
+- Install Node.js 20.19 or newer.
 - Run `npm ci` to install the exact dependency versions from `package-lock.json`.
 - Run `make dev` to compile continuously while developing.
 - Run `make localbuild` to create a copy-ready plugin directory under `local-build/`.

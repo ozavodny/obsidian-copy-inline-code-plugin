@@ -14,7 +14,7 @@
 	"author": "Ondrej Zavodny, Vitovt",
 	"license": "GPL-3.0-only",
 	"engines": {
-		"node": ">=18.18.0"
+		"node": ">=20.19.0"
 	},
 	"dependencies": {
 		"@codemirror/language": "^6.12.4",
