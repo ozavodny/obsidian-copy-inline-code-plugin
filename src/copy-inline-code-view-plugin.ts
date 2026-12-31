@@ -45,7 +45,12 @@ class CopyInlineCodeViewPlugin implements PluginValue {
 				from,
 				to,
 				enter(node) {
-					if (node.type.name.startsWith("inline-code")) {
+					// Obsidian also uses the inline-code token for fenced code in
+					// quotes and callouts, but without an opening backtick token.
+					if (
+						node.type.name.startsWith("inline-code") &&
+						node.node.prevSibling?.name.includes("formatting-code_")
+					) {
 						const codeText = view.state.doc.sliceString(
 							node.from,
 							node.to
