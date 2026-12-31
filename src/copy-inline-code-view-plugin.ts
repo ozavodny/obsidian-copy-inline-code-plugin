@@ -27,7 +27,11 @@ class CopyInlineCodeViewPlugin implements PluginValue {
 	}
 
 	update(update: ViewUpdate) {
-		if (update.docChanged || update.viewportChanged) {
+		if (
+			update.docChanged ||
+			update.viewportChanged ||
+			syntaxTree(update.startState) !== syntaxTree(update.state)
+		) {
 			this.decorations = this.buildDecorations(update.view);
 		}
 	}
@@ -45,7 +49,14 @@ class CopyInlineCodeViewPlugin implements PluginValue {
 				from,
 				to,
 				enter(node) {
-					if (node.type.name.startsWith("inline-code")) {
+					// Obsidian also uses the inline-code token for fenced code in
+					// quotes and callouts, but without an opening backtick token.
+					const opening = node.node.prevSibling;
+					if (
+						!node.type.name.includes("formatting") &&
+						node.type.name.split("_").includes("inline-code") &&
+						opening?.name.includes("formatting-code_")
+					) {
 						const codeText = view.state.doc.sliceString(
 							node.from,
 							node.to
@@ -53,10 +64,13 @@ class CopyInlineCodeViewPlugin implements PluginValue {
 						if (shouldExclude(codeText, filters)) {
 							return;
 						}
+						// The closing backticks are missing while code is unclosed.
+						const next = node.node.nextSibling;
+						const end = next?.name.includes("formatting-code-end")
+							? next.to
+							: node.to;
 						const widgetPosition =
-							iconPosition === "left"
-								? Math.max(0, node.from - 1)
-								: node.to + 1;
+							iconPosition === "left" ? opening.from : end;
 						builder.add(
 							widgetPosition,
 							widgetPosition,
